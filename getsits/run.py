@@ -352,7 +352,7 @@ def main(cfg: DictConfig) -> None:
             num_workers=cfg.num_workers,
             pin_memory=True,
             persistent_workers=True,
-            prefetch_factor=4,
+            prefetch_factor=2,
             worker_init_fn=seed_worker,
             generator=get_generator(cfg.seed),
             drop_last=True, 
@@ -384,7 +384,7 @@ def main(cfg: DictConfig) -> None:
                     encoder.to(device),
                     device_ids=[local_rank],
                     output_device=local_rank,
-                    find_unused_parameters=True,
+                    find_unused_parameters=False,
                 )
 
         if "AnySatJEPALoss" in cfg.criterion._target_:
